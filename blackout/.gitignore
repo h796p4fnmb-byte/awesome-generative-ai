@@ -1,0 +1,19 @@
+# Build output
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+build/
+out/
+
+# Tooling
+.rokit/
+.aftman/
+sourcemap.json
+roblox.yml
+*.lock.json
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,7 @@
+# Toolchain pins for BLACKOUT. Install Rokit (https://github.com/rojo-rbx/rokit)
+# and run `rokit install` at the repo root to get every tool below.
+[tools]
+rojo = "rojo-rbx/rojo@7.4.4"
+stylua = "JohnnyMorganz/StyLua@0.20.0"
+selene = "Kampfkarren/selene@0.27.1"
+luau-lsp = "JohnnyMorganz/luau-lsp@1.32.3"

@@ -1,0 +1,84 @@
+{
+  "name": "BLACKOUT",
+  "globIgnorePaths": ["**/.gitkeep", "**/*.md"],
+  "tree": {
+    "$className": "DataModel",
+
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Blackout": {
+        "$path": "src/shared"
+      }
+    },
+
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "BlackoutServer": {
+        "$path": "src/server"
+      }
+    },
+
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "BlackoutClient": {
+          "$path": "src/client"
+        }
+      },
+      "$properties": {
+        "CharacterWalkSpeed": 14,
+        "CharacterJumpPower": 48,
+        "EnableMouseLockOption": true,
+        "LoadCharacterAppearance": true
+      }
+    },
+
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": {
+        "FilteringEnabled": true,
+        "StreamingEnabled": true,
+        "StreamingTargetRadius": 1024,
+        "Gravity": 178
+      }
+    },
+
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Technology": "Future",
+        "Ambient": [0, 0, 0],
+        "OutdoorAmbient": [70, 70, 80],
+        "Brightness": 2,
+        "ClockTime": 9,
+        "GeographicLatitude": 12,
+        "ExposureCompensation": 0,
+        "GlobalShadows": true,
+        "EnvironmentDiffuseScale": 0.4,
+        "EnvironmentSpecularScale": 0.4
+      }
+    },
+
+    "SoundService": {
+      "$className": "SoundService",
+      "$properties": {
+        "RespectFilteringEnabled": true,
+        "DistanceFactor": 8,
+        "RolloffScale": 1.4
+      }
+    },
+
+    "Players": {
+      "$className": "Players",
+      "$properties": {
+        "CharacterAutoLoads": false,
+        "RespawnTime": 4
+      }
+    },
+
+    "Teams": {
+      "$className": "Teams"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+name: BLACKOUT CI
+
+on:
+  push:
+    paths:
+      - "blackout/**"
+      - ".github/workflows/blackout-ci.yml"
+  pull_request:
+    paths:
+      - "blackout/**"
+      - ".github/workflows/blackout-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Syntax check and place build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: blackout
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Syntax check all Luau sources
+        run: ./tools/check.sh
+
+      - name: Install Rojo
+        run: |
+          curl -sSL -o rojo.zip https://github.com/rojo-rbx/rojo/releases/download/v7.4.4/rojo-7.4.4-linux-x86_64.zip
+          unzip -q rojo.zip
+          chmod +x rojo
+
+      - name: Build place file
+        run: ./rojo build default.project.json --output BLACKOUT.rbxl
+
+      - name: Upload place artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BLACKOUT-place
+          path: blackout/BLACKOUT.rbxl
