@@ -37,11 +37,18 @@ rojo build default.project.json --output BLACKOUT.rbxl
 #    (or: rojo serve, then connect from the Rojo Studio plugin)
 ```
 
-Check every source file compiles without opening Studio:
+Check every source file compiles, and run the logic tests, without opening
+Studio:
 
 ```bash
-./tools/check.sh      # downloads the Luau CLI on first run, then compiles all sources
+./tools/check.sh       # compiles all 70 sources (fetches the Luau CLI on first run)
+./tools/smoketest.sh   # loads the config layer under a Roblox stub, 109 assertions
 ```
+
+The smoke test is the useful one: it runs `Config/init.luau`'s cross-reference
+validation over every loot table, enemy, mission and district, then exercises
+the inventory maths, the economy, the progression curves and the save
+migrations. Both run in CI on every push.
 
 The game is playable immediately with no configuration. Enable **Studio API
 access** if you want progress to persist (without it, `DataService` falls back

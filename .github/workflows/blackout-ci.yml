@@ -24,6 +24,9 @@ jobs:
       - name: Syntax check all Luau sources
         run: ./tools/check.sh
 
+      - name: Smoke test (config validation + pure logic)
+        run: ./tools/smoketest.sh
+
       - name: Install Rojo
         run: |
           curl -sSL -o rojo.zip https://github.com/rojo-rbx/rojo/releases/download/v7.4.4/rojo-7.4.4-linux-x86_64.zip

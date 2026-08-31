@@ -58,11 +58,26 @@ function Format.percent(fraction: number, decimals: number?): string
 end
 
 --- Truncates with an ellipsis so long player or item names cannot break layout.
+--- Measured in characters, not bytes: Roblox display names are UTF-8, and a
+--- byte-wise cut would slice a multi-byte name mid-codepoint and render as
+--- mojibake in the kill feed.
 function Format.truncate(text: string, maxLength: number): string
-	if #text <= maxLength then
+	local length = utf8.len(text)
+	if not length then
+		-- Not valid UTF-8; fall back to bytes rather than erroring on a name.
+		if #text <= maxLength then
+			return text
+		end
+		return text:sub(1, math.max(1, maxLength - 1)) .. "\u{2026}"
+	end
+
+	if length <= maxLength then
 		return text
 	end
-	return text:sub(1, math.max(1, maxLength - 1)) .. "\u{2026}"
+
+	local keep = math.max(1, maxLength - 1)
+	local lastByte = (utf8.offset(text, keep + 1) or (#text + 1)) - 1
+	return text:sub(1, lastByte) .. "\u{2026}"
 end
 
 return Format

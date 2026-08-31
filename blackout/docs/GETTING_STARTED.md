@@ -97,9 +97,16 @@ way, so you can always recover the layout you just played.
 
 ```bash
 ./tools/check.sh          # compiles every .luau file; no Studio needed
+./tools/smoketest.sh      # 109 assertions over the config and pure logic
 stylua src/               # format
 selene src/               # lint
 ```
+
+`smoketest.sh` generates a Luau bundle from `src/shared` with the handful of
+Roblox globals stubbed (`tools/smoketest.py`) and runs
+`tools/smoketest_cases.luau` against it. Add assertions there when you add a
+system with logic worth pinning down — config cross-references, economy maths
+and save migrations are all cheap to test and expensive to get wrong.
 
 `.github/workflows/blackout-ci.yml` runs the compile check and a full Rojo
 build on every push, and uploads the built place as an artifact.

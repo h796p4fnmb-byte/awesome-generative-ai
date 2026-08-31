@@ -17,3 +17,6 @@ roblox.yml
 .DS_Store
 .vscode/
 .idea/
+
+# Downloaded Luau CLI + generated test bundle
+.tools/
